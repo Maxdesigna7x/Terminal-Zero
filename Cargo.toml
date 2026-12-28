@@ -1,0 +1,15 @@
+[package]
+name = "terminal-zero"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+
+[dependencies]
+libc = "0.2"
+randy-wayland = { path="engine", features=["keyboard"] }
+alacritty_terminal = { version="0.26", default-features=false }
+[profile.release]
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+strip = true

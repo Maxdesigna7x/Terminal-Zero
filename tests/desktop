@@ -1,0 +1,10 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+d=$(mktemp -d)
+trap 'rm -rf -- "$d"' EXIT
+export HOME=$d XDG_RUNTIME_DIR=$d XDG_CONFIG_HOME=$d XDG_CACHE_HOME=$d XDG_DATA_HOME=$d
+export GSK_RENDERER=cairo GDK_BACKEND=wayland GTK_A11Y=none GSETTINGS_BACKEND=memory SHELL=/bin/bash HISTFILE=/dev/null
+unset DISPLAY WAYLAND_DISPLAY WAYLAND_SOCKET GDK_DISABLE
+display=zero-pair-$$
+dbus-run-session -- mutter --headless --wayland --no-x11 --virtual-monitor 1280x800@60 --wayland-display "$display" -- env WAYLAND_DISPLAY="$display" "$@"
