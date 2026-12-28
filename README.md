@@ -25,6 +25,10 @@ El atajo Ctrl+Q envía la interrupción. Ctrl+C copia la selección y Ctrl+V peg
 - Los cambios de contenido se registran para cada uno de los dos búferes. La UI solo pinta al cambiar y cuando el compositor lo permite. La salida se procesa aunque la pestaña esté oculta.
 
 
+## Compatibilidad
+
+Esta versión experimental requiere Wayland. Usa escalado entero y atajos por posición física. La selección y el pegado admiten texto UTF-8 de hasta 16 MiB por transferencia. Algunas extensiones de VTE, IME, accesibilidad por lector de pantalla y emoji en color quedan pendientes.
+
 ## Pruebas y distribución
 
 ```sh
