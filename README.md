@@ -2,6 +2,8 @@
 
 Terminal para Linux con Wayland nativo, pestañas y renderizado por software en Rust. Cada pestaña utiliza una PTY y el emulador de alacritty_terminal. El motor gráfico se incluye en este repositorio.
 
+![Terminal Zero con Bash, archivos del proyecto y el historial de Git](capturas/terminal.png)
+
 ## Instalación
 
 Necesitas una sesión Wayland y una fuente monoespaciada como Adwaita Mono o DejaVu Sans Mono. Puedes indicar una fuente con la variable ZERO_FONT.
